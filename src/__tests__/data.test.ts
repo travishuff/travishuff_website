@@ -162,7 +162,6 @@ describe('Notable credits data', () => {
       expect(entry.artist).toBe(matchingCredit?.artist)
       expect(entry.project).toBe(matchingCredit?.project)
       expect(entry.role).toBe(matchingCredit?.role)
-      expect(entry.year).toBe(matchingCredit?.year)
       expect(entry.spotify).toMatch(/^https:\/\/open\.spotify\.com\/(track|album)\//)
     })
   })

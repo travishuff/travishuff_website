@@ -45,7 +45,6 @@
   color: var(--amber-dim);
 }
 
-.link:hover .year,
 .link:hover .role {
   color: var(--amber-dim);
 }
@@ -66,11 +65,4 @@
   font-size: 9px;
   letter-spacing: 0.1em;
   min-width: 12px;
-}
-
-.year {
-  color: var(--amber-dim);
-  font-size: 9px;
-  letter-spacing: 0.05em;
-  font-variant-numeric: tabular-nums;
 }
