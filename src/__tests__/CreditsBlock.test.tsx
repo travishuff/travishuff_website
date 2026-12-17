@@ -12,12 +12,12 @@ describe('CreditsBlock', () => {
     })
   })
 
-  it('shows the year and role for each notable credit', () => {
+  it('shows the role but not the year for each notable credit', () => {
     render(<CreditsBlock />)
     const links = screen.getAllByRole('link')
-    NOTABLE_CREDITS.forEach(({ year, role }, i) => {
-      if (year) expect(links[i]).toHaveTextContent(String(year))
+    NOTABLE_CREDITS.forEach(({ role }, i) => {
       expect(links[i]).toHaveTextContent(role)
+      expect(links[i].textContent).not.toMatch(/\b(19|20)\d{2}\b/)
     })
   })
 

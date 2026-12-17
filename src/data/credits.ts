@@ -15,7 +15,6 @@ interface NotableCredit {
   artist: string
   project: string
   role: string
-  year?: number
   spotify: string
 }
 
@@ -445,12 +444,11 @@ export const CREDITS: ReadonlyArray<Credit> = SORTED_RECORDS.map(
 export const NOTABLE_CREDITS: ReadonlyArray<NotableCredit> = SORTED_RECORDS.filter(
   (credit): credit is CreditRecord & { featuredAsNotable: true; spotify: string } =>
     credit.featuredAsNotable === true && hasSpotify(credit),
-).map(({ artist, project, role, year, spotify }) => ({
+).map(({ artist, project, role, spotify }) => ({
   id: createCreditId({ artist, project }),
   artist,
   project,
   role,
-  year,
   spotify,
 }))
 
