@@ -1,0 +1,10 @@
+# Single-page app routing: serve index.html for any path that isn't a real file
+# or directory, so /credits, /gear, etc. load directly instead of returning 404.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /index.html [L]
+</IfModule>

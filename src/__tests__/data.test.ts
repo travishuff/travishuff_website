@@ -62,6 +62,39 @@ describe('Credits data', () => {
   })
 })
 
+const CURRENT_YEAR = new Date().getFullYear()
+
+function expectValidYearsSortedDesc(entries: ReadonlyArray<{ year?: number }>) {
+  entries.forEach(({ year }) => {
+    if (year === undefined) return
+    expect(Number.isInteger(year)).toBe(true)
+    expect(year).toBeGreaterThanOrEqual(1990)
+    expect(year).toBeLessThanOrEqual(CURRENT_YEAR)
+  })
+  const years = entries.map(({ year }) => year ?? 0)
+  expect(years).toEqual([...years].sort((a, b) => b - a))
+}
+
+describe('Credit years and roles', () => {
+  it('credits have plausible years and are sorted newest first, unknown last', () => {
+    expectValidYearsSortedDesc(CREDITS)
+  })
+
+  it('co-writes have plausible years and are sorted newest first, unknown last', () => {
+    expectValidYearsSortedDesc(COWRITES)
+  })
+
+  it('every co-write has a role', () => {
+    COWRITES.forEach((entry) => {
+      expect(entry.role).toBeTruthy()
+    })
+  })
+
+  it('ticker excludes the Various Artists placeholder', () => {
+    expect(TICKER_CREDITS).not.toContain('Various Artists')
+  })
+})
+
 describe('Gear data', () => {
   it('contains recording and music gear entries', () => {
     expect(RECORDING_GEAR.length).toBeGreaterThan(0)
@@ -129,6 +162,7 @@ describe('Notable credits data', () => {
       expect(entry.artist).toBe(matchingCredit?.artist)
       expect(entry.project).toBe(matchingCredit?.project)
       expect(entry.role).toBe(matchingCredit?.role)
+      expect(entry.year).toBe(matchingCredit?.year)
       expect(entry.spotify).toMatch(/^https:\/\/open\.spotify\.com\/(track|album)\//)
     })
   })
