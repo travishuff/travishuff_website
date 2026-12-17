@@ -280,6 +280,7 @@ const CREDIT_RECORDS: ReadonlyArray<CreditRecord> = [
     project: '"Roadhouse Blues"',
     label: 'Epic',
     role: 'P · E · M',
+    year: 2007,
   },
   {
     artist: 'Moses Mayfield',
