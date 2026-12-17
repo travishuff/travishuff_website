@@ -12,6 +12,15 @@ describe('CreditsBlock', () => {
     })
   })
 
+  it('shows the year and role for each notable credit', () => {
+    render(<CreditsBlock />)
+    const links = screen.getAllByRole('link')
+    NOTABLE_CREDITS.forEach(({ year, role }, i) => {
+      if (year) expect(links[i]).toHaveTextContent(String(year))
+      expect(links[i]).toHaveTextContent(role)
+    })
+  })
+
   it('each credit links to Spotify', () => {
     render(<CreditsBlock />)
     const links = screen.getAllByRole('link')

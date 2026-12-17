@@ -19,7 +19,7 @@ test.describe('All 3 routes render correctly', () => {
     await expect(page.getByRole('cell', { name: 'Fall Out Boy' })).toBeVisible()
     await expect(page.getByRole('cell', { name: 'It Boys!' })).toBeVisible()
     // Former discography entries now in production credits
-    await expect(page.getByText('Ocean Ave')).toBeVisible()
+    await expect(page.getByText('Ocean Avenue')).toBeVisible()
   })
 
   test('gear page loads with both sections', async ({ page }) => {

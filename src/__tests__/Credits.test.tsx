@@ -44,4 +44,18 @@ describe('Credits page', () => {
     const songHeaders = screen.getAllByText('Song')
     expect(songHeaders.length).toBeGreaterThanOrEqual(1)
   })
+
+  it('renders Year and Role columns for both tables', () => {
+    renderWithRouter(<Credits />)
+    expect(screen.getAllByRole('columnheader', { name: 'Year' })).toHaveLength(2)
+    expect(screen.getAllByRole('columnheader', { name: 'Role' })).toHaveLength(2)
+  })
+
+  it('shows the year next to a dated credit', () => {
+    renderWithRouter(<Credits />)
+    const dated = CREDITS.find((entry) => entry.year)!
+    const row = screen.getByText(dated.project).closest('tr')!
+    expect(row).toHaveTextContent(String(dated.year))
+    expect(row).toHaveTextContent(dated.role)
+  })
 })
