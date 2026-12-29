@@ -30,3 +30,8 @@ updates:
         patterns: ["vite", "vitest", "@vitejs/*"]
       minor-and-patch:
         update-types: [minor, patch]
+    ignore:
+      # typescript-eslint doesn't support TypeScript 7 yet, so lint fails and the deploy stops.
+      # Remove this once its peer range allows 7.
+      - dependency-name: typescript
+        versions: [">=7"]
