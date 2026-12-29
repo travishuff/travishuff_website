@@ -1,0 +1,32 @@
+# Dependabot opens pull requests when something this site depends on has a newer version.
+# https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference
+#
+# Merging any pull request deploys travishuff.com, and nothing tests a pull request before
+# that, so run `bun run check` and `bun run build` on one before merging it.
+version: 2
+
+updates:
+  # The actions .github/workflows/deploy.yml uses.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
+
+  # The packages in package.json and bun.lock. Minor and patch updates arrive together in one
+  # pull request. Majors arrive one per pull request, except packages that have to move together.
+  - package-ecosystem: bun
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      react:
+        patterns: ["react", "react-dom", "@types/react", "@types/react-dom"]
+      eslint:
+        patterns: ["eslint", "@eslint/*"]
+      vite:
+        patterns: ["vite", "vitest", "@vitejs/*"]
+      minor-and-patch:
+        update-types: [minor, patch]
